@@ -26,4 +26,4 @@ jobs:
           awesome_bot --request-delay 2 -t 20 --allow-redirect --allow-dupe \
             $(find chapters -name '*.md') \
             --white-list \
-              https://www.youtube.com/,https://github.com/KhronosGroup,https://github.com/microsoft
+              https://www.youtube.com/,https://github.com/KhronosGroup,https://github.com/microsoft,https://community.khronos.org/
