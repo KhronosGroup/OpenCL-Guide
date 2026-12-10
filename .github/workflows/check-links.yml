@@ -16,14 +16,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: ruby/setup-ruby@v1
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.0'
-      # request-delay avoids 429s from sites such as GitHub
-      - name: awesome_bot
-        run: |
-          gem install awesome_bot
-          awesome_bot --request-delay 2 -t 20 --allow-redirect --allow-dupe \
-            $(find chapters -name '*.md') \
-            --white-list \
-              https://www.youtube.com/,https://github.com/KhronosGroup,https://github.com/microsoft,https://community.khronos.org/
+
+      - name: Setup awesome_bot
+        shell: bash
+        run: gem install awesome_bot
+
+      - name: Create Build Directory
+        shell: bash
+        run: cmake -E make_directory ./build
+
+      - name: Run CMake
+        shell: bash
+        working-directory: ./build
+        run: cmake $GITHUB_WORKSPACE
+
+      - name: Check Links
+        shell: bash
+        working-directory: ./build
+        run: ctest --output-on-failure

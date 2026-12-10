@@ -44,6 +44,7 @@ foreach(MD_FILE IN LISTS MD_FILES)
   get_filename_component(MD_FILE_NAME "${MD_FILE}" NAME)
   add_test(
     NAME ${MD_FILE_NAME}
-    COMMAND "${AWESOME_BOT_EXECUTABLE}" --allow-dupe "${MD_FILE}" --white-list https://www.youtube.com/,https://github.com/KhronosGroup,https://github.com/microsoft
+    COMMAND "${AWESOME_BOT_EXECUTABLE}" --request-delay 2 -t 20 --allow-redirect --allow-dupe "${MD_FILE}"
+        --white-list https://www.youtube.com/,https://github.com/KhronosGroup,https://github.com/microsoft,https://community.khronos.org/
   )
 endforeach()
