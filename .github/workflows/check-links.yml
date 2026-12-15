@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 The Khronos Group Inc.
+# SPDX-License-Identifier: CC-BY-4.0
+
+# Checks that URLs in the chapters are not dead
+name: Check Links
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  awesome-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.0'
+
+      - name: Setup awesome_bot
+        shell: bash
+        run: gem install awesome_bot
+
+      - name: Create Build Directory
+        shell: bash
+        run: cmake -E make_directory ./build
+
+      - name: Run CMake
+        shell: bash
+        working-directory: ./build
+        run: cmake $GITHUB_WORKSPACE
+
+      - name: Check Links
+        shell: bash
+        working-directory: ./build
+        run: ctest --output-on-failure
